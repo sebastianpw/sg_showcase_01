@@ -12,12 +12,102 @@ const episodeData = {
             "name": "COVER PUBLISHING",
             "chapter_label": null,
             "cover_raw": "",
-            "seq_data_raw": "[{\"sketch_id\":24089,\"frame_id\":69764},{\"sketch_id\":23497,\"frame_id\":69225},{\"sketch_id\":23460,\"frame_id\":69189},{\"sketch_id\":23371,\"frame_id\":69097},{\"sketch_id\":23346,\"frame_id\":69077},{\"sketch_id\":23316,\"frame_id\":69046},{\"sketch_id\":20887,\"frame_id\":66882},{\"sketch_id\":23106,\"frame_id\":68974},{\"sketch_id\":23034,\"frame_id\":68944},{\"sketch_id\":22998,\"frame_id\":68908},{\"sketch_id\":22972,\"frame_id\":68877},{\"sketch_id\":22942,\"frame_id\":68828},{\"sketch_id\":22906,\"frame_id\":68800},{\"sketch_id\":22880,\"frame_id\":68771},{\"sketch_id\":22782,\"frame_id\":68765},{\"sketch_id\":22746,\"frame_id\":68724},{\"sketch_id\":22710,\"frame_id\":68693},{\"sketch_id\":22674,\"frame_id\":68656},{\"sketch_id\":22649,\"frame_id\":68632},{\"sketch_id\":22620,\"frame_id\":68603},{\"sketch_id\":22595,\"frame_id\":68575},{\"sketch_id\":22565,\"frame_id\":68547},{\"sketch_id\":22529,\"frame_id\":68497},{\"sketch_id\":22507,\"frame_id\":68482},{\"sketch_id\":22460,\"frame_id\":68444},{\"sketch_id\":22404,\"frame_id\":68371},{\"sketch_id\":22277,\"frame_id\":68021},{\"sketch_id\":22250,\"frame_id\":67923},{\"sketch_id\":22214,\"frame_id\":67884},{\"sketch_id\":22182,\"frame_id\":67855},{\"sketch_id\":22150,\"frame_id\":67804},{\"sketch_id\":22050,\"frame_id\":67719},{\"sketch_id\":22114,\"frame_id\":67783},{\"sketch_id\":21984,\"frame_id\":67654},{\"sketch_id\":21932,\"frame_id\":67601},{\"sketch_id\":21881,\"frame_id\":67551},{\"sketch_id\":21815,\"frame_id\":67464},{\"sketch_id\":21761,\"frame_id\":67404},{\"sketch_id\":21601,\"frame_id\":67402},{\"sketch_id\":21642,\"frame_id\":67244},{\"sketch_id\":21601,\"frame_id\":67215},{\"sketch_id\":21602,\"frame_id\":67217},{\"sketch_id\":21600,\"frame_id\":67207},{\"sketch_id\":21355,\"frame_id\":66747},{\"sketch_id\":21014,\"frame_id\":66215},{\"sketch_id\":21187,\"frame_id\":66596},{\"sketch_id\":20891,\"frame_id\":65943},{\"sketch_id\":21382,\"frame_id\":66909},{\"sketch_id\":19858,\"frame_id\":63728},{\"sketch_id\":19819,\"frame_id\":63674},{\"sketch_id\":19909,\"frame_id\":64063},{\"sketch_id\":20228,\"frame_id\":64705},{\"sketch_id\":18743,\"frame_id\":64706},{\"sketch_id\":19749,\"frame_id\":63367},{\"sketch_id\":19671,\"frame_id\":63117},{\"sketch_id\":19746,\"frame_id\":63362},{\"sketch_id\":19672,\"frame_id\":63132}]",
+            "seq_data_raw": "[{\"sketch_id\":24383,\"frame_id\":70077},{\"sketch_id\":24711,\"frame_id\":70520},{\"sketch_id\":24921,\"frame_id\":70577},{\"sketch_id\":24125,\"frame_id\":69799},{\"sketch_id\":24491,\"frame_id\":70185},{\"sketch_id\":24788,\"frame_id\":70448},{\"sketch_id\":24752,\"frame_id\":70412},{\"sketch_id\":24311,\"frame_id\":70005},{\"sketch_id\":24204,\"frame_id\":69898},{\"sketch_id\":24089,\"frame_id\":69764},{\"sketch_id\":23497,\"frame_id\":69225},{\"sketch_id\":23460,\"frame_id\":69189},{\"sketch_id\":23371,\"frame_id\":69097},{\"sketch_id\":23346,\"frame_id\":69077},{\"sketch_id\":23316,\"frame_id\":69046},{\"sketch_id\":20887,\"frame_id\":66882},{\"sketch_id\":23106,\"frame_id\":68974},{\"sketch_id\":23034,\"frame_id\":68944},{\"sketch_id\":22998,\"frame_id\":68908},{\"sketch_id\":22972,\"frame_id\":68877},{\"sketch_id\":22942,\"frame_id\":68828},{\"sketch_id\":22906,\"frame_id\":68800},{\"sketch_id\":22880,\"frame_id\":68771},{\"sketch_id\":22782,\"frame_id\":68765},{\"sketch_id\":22746,\"frame_id\":68724},{\"sketch_id\":22710,\"frame_id\":68693},{\"sketch_id\":22674,\"frame_id\":68656},{\"sketch_id\":22649,\"frame_id\":68632},{\"sketch_id\":22620,\"frame_id\":68603},{\"sketch_id\":22595,\"frame_id\":68575},{\"sketch_id\":22565,\"frame_id\":68547},{\"sketch_id\":22529,\"frame_id\":68497},{\"sketch_id\":22507,\"frame_id\":68482},{\"sketch_id\":22460,\"frame_id\":68444},{\"sketch_id\":22404,\"frame_id\":68371},{\"sketch_id\":22277,\"frame_id\":68021},{\"sketch_id\":22250,\"frame_id\":67923},{\"sketch_id\":22214,\"frame_id\":67884},{\"sketch_id\":22182,\"frame_id\":67855},{\"sketch_id\":22150,\"frame_id\":67804},{\"sketch_id\":22050,\"frame_id\":67719},{\"sketch_id\":22114,\"frame_id\":67783},{\"sketch_id\":21984,\"frame_id\":67654},{\"sketch_id\":21932,\"frame_id\":67601},{\"sketch_id\":21881,\"frame_id\":67551},{\"sketch_id\":21815,\"frame_id\":67464},{\"sketch_id\":21761,\"frame_id\":67404},{\"sketch_id\":21601,\"frame_id\":67402},{\"sketch_id\":21642,\"frame_id\":67244},{\"sketch_id\":21601,\"frame_id\":67215},{\"sketch_id\":21602,\"frame_id\":67217},{\"sketch_id\":21600,\"frame_id\":67207},{\"sketch_id\":21355,\"frame_id\":66747},{\"sketch_id\":21014,\"frame_id\":66215},{\"sketch_id\":21187,\"frame_id\":66596},{\"sketch_id\":20891,\"frame_id\":65943},{\"sketch_id\":21382,\"frame_id\":66909},{\"sketch_id\":19858,\"frame_id\":63728},{\"sketch_id\":19819,\"frame_id\":63674},{\"sketch_id\":19909,\"frame_id\":64063},{\"sketch_id\":20228,\"frame_id\":64705},{\"sketch_id\":18743,\"frame_id\":64706},{\"sketch_id\":19749,\"frame_id\":63367},{\"sketch_id\":19671,\"frame_id\":63117},{\"sketch_id\":19746,\"frame_id\":63362},{\"sketch_id\":19672,\"frame_id\":63132}]",
             "url": "ep_952.html"
         }
     ],
     "pdf_url": null,
     "frames": [
+        {
+            "id": 24383,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085148.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085148.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085148.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0085148.jpg",
+            "filename": "frames_starlightguardians_nu/frame0085148.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24711,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085616.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085616.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085616.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0085616.jpg",
+            "filename": "frames_starlightguardians_nu/frame0085616.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24921,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085682.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085682.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085682.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0085682.jpg",
+            "filename": "frames_starlightguardians_nu/frame0085682.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24125,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084869.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084869.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084869.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0084869.jpg",
+            "filename": "frames_starlightguardians_nu/frame0084869.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24491,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085258.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085258.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085258.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0085258.jpg",
+            "filename": "frames_starlightguardians_nu/frame0085258.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24788,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085545.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085545.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085545.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0085545.jpg",
+            "filename": "frames_starlightguardians_nu/frame0085545.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24752,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085508.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085508.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085508.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0085508.jpg",
+            "filename": "frames_starlightguardians_nu/frame0085508.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24311,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085076.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085076.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085076.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0085076.jpg",
+            "filename": "frames_starlightguardians_nu/frame0085076.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
+        {
+            "id": 24204,
+            "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084968.jpg",
+            "image_url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084968.jpg",
+            "url": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084968.jpg",
+            "original_filename": "frames_starlightguardians_nu/frame0084968.jpg",
+            "filename": "frames_starlightguardians_nu/frame0084968.jpg",
+            "overlay_texts": [],
+            "fuki_texts": []
+        },
         {
             "id": 24089,
             "thumb": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084812.jpg",
@@ -592,7 +682,7 @@ const episodeData = {
     "meta_kw": "",
     "meta_desc": "",
     "social_links": [],
-    "episode_cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084812.jpg",
+    "episode_cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085148.jpg",
     "episode_cover_raw": "",
     "next_teaser": {
         "type": "random_series",
@@ -721,6 +811,66 @@ const episodeData = {
                 "title": "HOUSE OF LAST LIGHT — DM1",
                 "cover": "/frames_starlightguardians_nu/frame0084179.jpg",
                 "url": "../index_1099.html"
+            },
+            {
+                "title": "YY2 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085320.jpg",
+                "url": "../index_1134.html"
+            },
+            {
+                "title": "Please let us do a 35 page comic book one shot with truly iconic style",
+                "cover": "/frames_starlightguardians_nu/frame0085360.jpg",
+                "url": "../index_1135.html"
+            },
+            {
+                "title": "TM1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085413.jpg",
+                "url": "../index_1136.html"
+            },
+            {
+                "title": "LD1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085473.jpg",
+                "url": "../index_1141.html"
+            },
+            {
+                "title": "AC1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085508.jpg",
+                "url": "../index_1142.html"
+            },
+            {
+                "title": "DL1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085581.jpg",
+                "url": "../index_1144.html"
+            },
+            {
+                "title": "LD1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085616.jpg",
+                "url": "../index_1145.html"
+            },
+            {
+                "title": "YY3 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085619.jpg",
+                "url": "../index_1146.html"
+            },
+            {
+                "title": "YY4 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085627.jpg",
+                "url": "../index_1147.html"
+            },
+            {
+                "title": "EMR EP01",
+                "cover": "",
+                "url": "../index_1148.html"
+            },
+            {
+                "title": "PRA EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085682.jpg",
+                "url": "../index_1149.html"
+            },
+            {
+                "title": "TDC EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085740.jpg",
+                "url": "../index_1151.html"
             }
         ]
     },
