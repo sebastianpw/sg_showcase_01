@@ -871,6 +871,11 @@ const episodeData = {
                 "title": "TDC EP01",
                 "cover": "/frames_starlightguardians_nu/frame0085740.jpg",
                 "url": "../index_1151.html"
+            },
+            {
+                "title": "TG1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0085775.jpg",
+                "url": "../index_1152.html"
             }
         ]
     },
