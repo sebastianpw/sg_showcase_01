@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Google Drive Archive — The Anima Chronicles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg:           #020202;
+    --bg-lift:      #0c0c10;
+    --border:       rgba(255,255,255,0.06);
+    --border-gold:  rgba(205,164,52,0.20);
+    --gold:         #cda434;
+    --gold-dim:     rgba(205,164,52,0.13);
+    --gold-glow:    rgba(205,164,52,0.06);
+    --text:         #e5e0d8;
+    --text-muted:   #8a8070;
+    --text-dim:     #3e3a32;
+    --nav-bg:       rgba(8,6,4,0.85);
+    --nav-border:   rgba(205,164,52,0.18);
+    --nav-text:     #c8b88a;
+    --font-title:   'Cinzel', serif;
+    --font-body:    'Lora', serif;
+    --card-radius:  3px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; -webkit-font-smoothing: antialiased; }
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    background-image: radial-gradient(ellipse 120% 60% at 50% 0%, #141418 0%, #020202 65%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+/* ─── TOP BANNER ─────────────────────────────────────────────── */
+.top-banner-header {
+    width: 100%;
+    background: #000;
+    border-bottom: 1px solid var(--border-gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.top-banner-link {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.top-banner-link:hover {
+    opacity: 0.92;
+    filter: brightness(1.08);
+}
+.top-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero { text-align: center; padding: 70px 24px 40px; position: relative; }
+.hero-eyebrow { font-family: var(--font-title); font-size: 0.55rem; letter-spacing: 0.35em; color: var(--gold); opacity: 0.7; text-transform: uppercase; margin-bottom: 22px; }
+.hero-title { font-family: var(--font-title); font-size: clamp(1.9rem, 6vw, 3.2rem); font-weight: 400; color: var(--gold); letter-spacing: 0.06em; line-height: 1.15; margin-bottom: 18px; }
+.hero-sub { font-family: var(--font-body); font-size: 0.95rem; font-style: italic; color: var(--text-muted); letter-spacing: 0.02em; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+.section { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+.section-rule { display: flex; align-items: center; gap: 16px; margin: 0 0 40px; }
+.section-rule-line { flex: 1; height: 1px; background: var(--border-gold); opacity: 0.5; }
+.section-rule-label { font-family: var(--font-title); font-size: 0.55rem; letter-spacing: 0.3em; color: var(--gold); opacity: 0.7; text-transform: uppercase; white-space: nowrap; }
+.series-list { display: flex; flex-direction: column; gap: 24px; padding-bottom: 60px; }
+.series-row { display: flex; gap: 24px; background: var(--bg-lift); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 20px; transition: border-color 0.3s ease, transform 0.3s ease; }
+.series-row:hover { border-color: var(--border-gold); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+.series-cover { width: 150px; aspect-ratio: 3/4; object-fit: cover; object-position: center top; border-radius: 2px; background: #0a0a0d; flex-shrink: 0; }
+.series-content { display: flex; flex-direction: column; justify-content: center; flex-grow: 1; min-width: 0; }
+.series-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
+.series-title { font-family: var(--font-title); font-size: 1.25rem; font-weight: 600; color: var(--text); letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+.series-mature-badge { font-size: 1.45rem; line-height: 1; flex-shrink: 0; }
+.series-links-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.gdrive-link { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 3px; padding: 10px 16px; font-family: var(--font-title); font-size: 0.65rem; letter-spacing: 0.15em; color: var(--text-muted); text-decoration: none; text-transform: uppercase; transition: all 0.25s ease; }
+.gdrive-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform 0.25s ease; }
+.gdrive-link:hover { background: var(--gold-dim); border-color: var(--border-gold); color: var(--gold); }
+.gdrive-link:hover svg { transform: translateX(2px) translateY(-2px); }
+@media (max-width: 600px) {
+    .series-row { flex-direction: column; align-items: center; text-align: center; padding: 24px 16px; }
+    .series-header { justify-content: center; }
+    .series-links-grid { justify-content: center; }
+}
+.site-footer { border-top: 1px solid var(--border); padding: 30px 24px 40px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 40px; }
+.site-footer span { font-family: var(--font-title); font-size: 0.48rem; letter-spacing: 0.22em; color: var(--text-dim); text-transform: uppercase; }
+.site-footer-sep { width: 1px; height: 10px; background: var(--border); display: inline-block; }
+.fade-up { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.25,1,0.5,1), transform 0.7s cubic-bezier(0.25,1,0.5,1); }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── SAGE TOP BANNER ──────────────────────────────────────── -->
+<header class="top-banner-header">
+    <a href="https://sage.pollinations.app" target="_blank" rel="noopener noreferrer" class="top-banner-link">
+        <img src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0082279.jpg" alt="SAGE — AI tools for creatives" class="top-banner-img">
+    </a>
+</header>
+
+<div class="hero fade-up visible">
+    <div class="hero-eyebrow">A SAGE Production</div>
+    <h1 class="hero-title">Google Drive Archive — The Anima Chronicles</h1>
+    <p class="hero-sub">Secure access to the Google Drive original PDFs.</p>
+</div>
+<section class="section fade-up visible">
+    <div class="section-rule">
+        <div class="section-rule-line"></div>
+        <div class="section-rule-label">Series Archive</div>
+        <div class="section-rule-line"></div>
+    </div>
+    <div class="series-list">
+        <div class="series-row fade-up visible">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085775.jpg" alt="THE GIGGLEBEAST RUN" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">THE GIGGLEBEAST RUN</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1jpWS4-wgkKgvbnDwvXPDkY1JTauoYNRj/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        THE GIGGLEBEAST RUN
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up visible">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085148.jpg" alt="OUT OF FRAME" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">OUT OF FRAME</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1jo3uWhKio5_yE38maE_ndTy4IF24ykN0/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        OUT OF FRAME
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up visible">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085616.jpg" alt="DEBT OF LIGHT" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">DEBT OF LIGHT</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1uK3zt-DQrY75f_IDktO9Ku2Qi8XypBHi/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        DEBT OF LIGHT
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085258.jpg" alt="THE ODD SIDE OF NORMAL" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">THE ODD SIDE OF NORMAL</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1-jxOVb-KA75QiCHwpvmyFJqFeonPTFUJ/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        THE ODD SIDE OF NORMAL
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084869.jpg" alt="BUTTONS AND THE FLUFF EP01-04" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">BUTTONS AND THE FLUFF EP01-04</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1lo0bGmuJbmNRTL1OpM19AjAugyPVAy1v/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        BUTTONS AND THE FLUFF EP01-04
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085076.jpg" alt="UPSTREAM CLUB" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">UPSTREAM CLUB</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1B9Xt5UB99fyXd4FdolU0urs5ClSh8Yj-/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        UPSTREAM CLUB
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085682.jpg" alt="PRANG" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">PRANG</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1F5Id23v2F0wmshn3yr8hOJqadkn1btoO/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        PRANG
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085789.jpg" alt="TO BE CONFIRMED" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">TO BE CONFIRMED</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/185Z9Uq7_3LxJaUIo4fmf67-2X8gtQfuV/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        TO BE CONFIRMED
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084968.jpg" alt="GHOST LINE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">GHOST LINE</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1QfweI6KvNp0nf8dxPzeSpLU6NKse85RC/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        GHOST LINE
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085545.jpg" alt="THE CITY BETWEEN FLOORS" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">THE CITY BETWEEN FLOORS</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/17ZhgQBtts0RRPb0PV67V9TmcI8EW4FIl/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        THE CITY BETWEEN FLOORS
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0085508.jpg" alt="EMBERVEIL" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">EMBERVEIL</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1i8OELXrEGscZ9LGUtfwsfNhpzz6mRL38/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        EMBERVEIL_EP01
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0084812.jpg" alt="THE THUNDERGOAT JOB" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">THE THUNDERGOAT JOB</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1wDnsARrYfU8NQOFmEZd_MKEBAW1R9m81/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        THE THUNDERGOAT JOB
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src=" https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0082870.jpg" alt="MOMIJI ONI" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">MOMIJI ONI</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/11Pf6gK84gK5vBbubMSHeMTAKo7xHcDpU/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        MOMIJI
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0082100.jpg" alt="TAEKOMI" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">TAEKOMI</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1urqEZN_v-gYR1ox0E0X95C36UlUl-Og6/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        TAEKOMI
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src=" https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0083332.jpg" alt="New Series" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">New Series</h2>
+                    <span class="series-mature-badge" title="Mature (18+)">🔞</span>
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1_IQ73LuS2t0Eyu8ILKFlP1h9l6AIWohU/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        RTKings
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/fame/assets/frame0075469.png" alt="FAME" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">FAME</h2>
+                    <span class="series-mature-badge" title="Mature (18+)">🔞</span>
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/164hed4_x0o9BwAaqQNqhv_rrAYeCRZtl/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        FAME
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/d-praine/assets/frame0074332.jpg" alt="D PRAINE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">D PRAINE</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/188BIR05DOjA0ZbcdRSQkJI18QX7OakVf/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP01-06
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1vUUZsx82u-UcNFpI8_UWge9tIdYd5MmV/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP07-10
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1IR4N2QN700K-os2orh5DmPZIJ9-Mhbp9/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S2 EP01-06
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1KhEzkPp71BkKzVgiSwtM0h0SUupit_zY/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S2 EP07-09
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0079729.jpg" alt="GINORA" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">GINORA</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1OxLr2t4oizqVYP8PdvOBc3tZ_z4pqO5Q/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 Episode 1-5
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1fC2U8F_Nwyi98fZM-QK2A6YveTydMM3s/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Ginidex
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/red-latitude/assets/frame0074440.jpg" alt="RED LATITUDE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">RED LATITUDE</h2>
+                    <span class="series-mature-badge" title="Mature (18+)">🔞</span>
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1f-1XuWnEfgTZVyFoSj0qeXpVB9ZxiFwz/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 Pilot
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/16BktMg4FN-byavlZUS5XyXk21hFyc3W7/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP02-05
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1TO-NJIPzpWyU1-4YONxD7Pfgg44LKJQS/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP06-08
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1FXXBHv2H8NfMKziiuEB21YHeImyu3GC1/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP09
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1_aDPog99T1L3Gnr4OCU1af7zjXwsRT4r/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S2 EP01-04
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/12_xLVQoamuhDf-sVbZGZ1eHHXn6LK3uB/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S2 EP05-07
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/skitch-grip-boodle/assets/frame0070644.jpg" alt="SKITCH GRIP BOODLE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">SKITCH GRIP BOODLE</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1BUEYbXDfNYvB6fMVLNJTI3SeNFGipZs4/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP01-13
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1h3dcVas_GIpgAdD-KS4UyGK_d_DUs10f/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S2 EP02-10
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/swing-clippaz/assets/frame0071013.jpg" alt="SWING CLIPPAZ" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">SWING CLIPPAZ</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1eTQ9f0D5A3RCiWpiMxuJ1y-gQifO6xQf/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP01-12
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1PLcVZsL13jKy8m9lDe3r_4Bsio4wnZyl/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S2 EP01-12
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/10qs8RRfr00k-s3l4azt78i4xWjLKU6y1/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S3 EP01-12
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/primal/assets/frame0072078.jpg" alt="PRIMAL" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">PRIMAL</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/18HmiyqVmMA7ecvbm5OEHnPqKq2s6O4gy/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP01-08
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/school-life/assets/frame0069620.jpg" alt="SCHOOL LIFE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">SCHOOL LIFE</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1Ky_q7kDKb9k88SSe5cAV50xaDNUjsVJ1/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 & 2 Complete
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/star-girls/assets/frame0072921.jpg" alt="STAR GIRLS" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">STAR GIRLS</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1LuIAtepzIwKKnPw1_wYsZryj-gW68GSg/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP01-07
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/126GxVNUmB0-RoGVo_FyESCglBWCrBnoC/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S2 EP01-06
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/yume/assets/frame0071423.jpg" alt="YUME" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">YUME</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1tMKcw6fXqYoEdX0B_HJqL5inv6knzZrl/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP01-14
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0081169.jpg" alt="THE AFTERIMAGE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">THE AFTERIMAGE</h2>
+                    <span class="series-mature-badge" title="Mature (18+)">🔞</span>
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/18R_vll6MZJOtGfHhBZEwpBVmlOhQHnsy/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        THE AFTERIMAGE
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0082142.jpg" alt="WRONG THING" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">WRONG THING</h2>
+                    <span class="series-mature-badge" title="Mature (18+)">🔞</span>
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1_0fEClOXs1X2D3102dD-Cp_vgrVYI1tV/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        WRONG THING
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1cr6_9SjxEBuWNYR7oDq3V5VF6BDpM3V8/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        WRONG THING EP01-06
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0081499.jpg" alt="DEAD ANGLE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">DEAD ANGLE</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1xxaDQsginbNiqk30VR_8wuhp60uJiBuR/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Read Episode
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0078766.jpg" alt="GRAFFITI" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">GRAFFITI</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/16qHBliqne8wSx9F_28v_0djqruZKm5qr/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        GRAFFITI
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0081814.jpg" alt="NOBODY PANIC" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">NOBODY PANIC</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/17x4eVzeh60UHzwtH6EzsGUk7v8ovEdLk/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        S1 EP01-08
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0081653.jpg" alt="KOTAE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">KOTAE</h2>
+                    <span class="series-mature-badge" title="Mature (18+)">🔞</span>
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1eJ45B888qp8Pqo5sIAKH7d_cwGo9jVcM/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Read Episode
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0080914.jpg" alt="TRAIL MIX" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">TRAIL MIX</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1SEJow45PDMWU_-micJXevY8UO8IdkGAs/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Read Episode
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/nell/assets/frame0073588.jpg" alt="NELL" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">NELL</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1WtREqI5wTomQLjB0Sybj9cM90106hCjM/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        EP01-06
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1aVbhSgZpxrVNqxkJTPGnxWOxUzNqqioZ/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        EP07-14 Complete
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0078710.jpg" alt="MOONLIT" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">MOONLIT</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1MVVmN2gmzgZK191h4vICzZNlUvErHaEE/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        MOONLIT
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/there-was-someone-here/assets/frame0074386.jpg" alt="THERE WAS SOMEONE HERE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">THERE WAS SOMEONE HERE</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1Y-9u0egMmNMJLe0BTvWbzMf13jkAtITh/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Read Episode
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/you-already-answered-this-once/assets/frame0074861.png" alt="YOU ALREADY ANSWERED THIS ONCE" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">YOU ALREADY ANSWERED THIS ONCE</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1cu4QbOtoFXwz8YkKDGVrUJGDuCfZzYK0/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Read Episode
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0079730.jpg" alt="PIRATES!!" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">PIRATES!!</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1Je6hWcSc4CnavwmVxxMmN93tHedN5nBz/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Comic Book Showcase
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1kLz8zGHBab4-eoVJyX4RWSZpuubeCvOV/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        CAST
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0078408.jpg" alt="STROBACHROME" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">STROBACHROME</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1gDatzOqoGJlytg11xQi4HSutqXR9NW76/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Species
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1L5tu-iXifZyhlb-06jhaarDB3Gb73K42/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Cast
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1lSsfKcp631mJ7myjeSN0uqeABIteHeBZ/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        Atlas
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="series-row fade-up">
+            <img class="series-cover" src="https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/cover-publishing/assets/frame0082109.jpg" alt="SAGE3" loading="lazy">
+            <div class="series-content">
+                <div class="series-header">
+                    <h2 class="series-title">SAGE3</h2>
+                    
+                </div>
+                <div class="series-links-grid">
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1hkPUM2TdQ4DdNV6sAOdhUwfSHruFVyXX/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        SAGE3 en
+                    </a>
+                    <a class="gdrive-link" href="https://drive.google.com/file/d/1_ipdytihl6Tv_BpRH-rw9Z24Vf--BVb9/view?usp=drivesdk" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        SAGE3 de
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <span>&copy; 2026 Starlight Guardians</span>
+    <div class="site-footer-sep"></div>
+    <span>Archive Access</span>
+</footer>
+<script>
+(function () {
+    'use strict';
+    const fadeEls = document.querySelectorAll('.fade-up');
+    
+    function revealInView() {
+        fadeEls.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= (window.innerHeight || document.documentElement.clientHeight) + 60) {
+                el.classList.add('visible');
+            }
+        });
+    }
+
+    const fadeObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.01, rootMargin: '0px 0px 60px 0px' });
+
+    fadeEls.forEach(el => fadeObs.observe(el));
+
+    revealInView();
+    window.addEventListener('load', revealInView);
+})();
+</script>
+</body>
+</html>
