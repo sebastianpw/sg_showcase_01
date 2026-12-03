@@ -661,89 +661,34 @@ const episodeData = {
                 "url": "../index_taekomi.html"
             },
             {
-                "title": "HOUSE OF LAST LIGHT — DM1",
-                "cover": "/frames_starlightguardians_nu/frame0084179.jpg",
-                "url": "../index_1099.html"
+                "title": "DP2 EP04",
+                "cover": "/frames_starlightguardians_nu/frame0086090.jpg",
+                "url": "../index_1235.html"
             },
             {
-                "title": "YY2 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085320.jpg",
-                "url": "../index_1134.html"
+                "title": "AS1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0086103.jpg",
+                "url": "../index_1236.html"
             },
             {
-                "title": "Please let us do a 35 page comic book one shot with truly iconic style",
-                "cover": "/frames_starlightguardians_nu/frame0085360.jpg",
-                "url": "../index_1135.html"
+                "title": "DD1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0086106.jpg",
+                "url": "../index_1237.html"
             },
             {
-                "title": "TM1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085413.jpg",
-                "url": "../index_1136.html"
+                "title": "NX1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0086107.jpg",
+                "url": "../index_1238.html"
             },
             {
-                "title": "LD1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085473.jpg",
-                "url": "../index_1141.html"
+                "title": "NW1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0086125.jpg",
+                "url": "../index_1239.html"
             },
             {
-                "title": "AC1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085508.jpg",
-                "url": "../index_1142.html"
-            },
-            {
-                "title": "DL1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085581.jpg",
-                "url": "../index_1144.html"
-            },
-            {
-                "title": "LD1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085616.jpg",
-                "url": "../index_1145.html"
-            },
-            {
-                "title": "YY3 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085619.jpg",
-                "url": "../index_1146.html"
-            },
-            {
-                "title": "YY4 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085627.jpg",
-                "url": "../index_1147.html"
-            },
-            {
-                "title": "EMR EP01",
-                "cover": "",
-                "url": "../index_1148.html"
-            },
-            {
-                "title": "PRA EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085682.jpg",
-                "url": "../index_1149.html"
-            },
-            {
-                "title": "TDC EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085740.jpg",
-                "url": "../index_1151.html"
-            },
-            {
-                "title": "TG1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085775.jpg",
-                "url": "../index_1152.html"
-            },
-            {
-                "title": "WTF Comic Issue #93",
-                "cover": "",
-                "url": "../index_1153.html"
-            },
-            {
-                "title": "BB1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085841.jpg",
-                "url": "../index_1154.html"
-            },
-            {
-                "title": "MZ1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0085915.jpg",
-                "url": "../index_1155.html"
+                "title": "VY1 EP01",
+                "cover": "/frames_starlightguardians_nu/frame0086169.jpg",
+                "url": "../index_1242.html"
             }
         ]
     },
