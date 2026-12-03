@@ -543,152 +543,152 @@ const episodeData = {
             {
                 "title": "EMILY",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/emily/assets/frame0060662.jpg",
-                "url": "../index_emag.html"
+                "url": "../emily/index_emag.html"
             },
             {
                 "title": "FAUST",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/faust/assets/frame0063017.jpg",
-                "url": "../index_faust.html"
+                "url": "../faust/index_faust.html"
             },
             {
                 "title": "p_r3sh0r75",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/p-r3sh0r75/assets/frame0064208.jpg",
-                "url": "../index_prshrts.html"
+                "url": "../p-r3sh0r75/index_prshrts.html"
             },
             {
                 "title": "STARLIGHT GUARDIANS",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/starlight-guardians/assets/frame0059935.jpg",
-                "url": "../index_sgtac.html"
+                "url": "../starlight-guardians/index_sgtac.html"
             },
             {
                 "title": "Anime Comic Production",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/anime-comic-production/assets/frame0067766.jpg",
-                "url": "../index_anicopro.html"
+                "url": "../anime-comic-production/index_anicopro.html"
             },
             {
                 "title": "SCHOOL LIFE",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/school-life/assets/frame0069620.jpg",
-                "url": "../index_school.html"
+                "url": "../school-life/index_school.html"
             },
             {
                 "title": "SOWP",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/sowp/assets/frame0068633.jpg",
-                "url": "../index_sowp.html"
+                "url": "../sowp/index_sowp.html"
             },
             {
                 "title": "ASPHALT ATTITUDE",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/asphalt-attitude/assets/frame0068680.jpg",
-                "url": "../index_asphalt.html"
+                "url": "../asphalt-attitude/index_asphalt.html"
             },
             {
                 "title": "MECH MOJO",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/mech-mojo/assets/frame0070059.jpg",
-                "url": "../index_mechmojo.html"
+                "url": "../mech-mojo/index_mechmojo.html"
             },
             {
                 "title": "SWING CLIPPAZ",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/swing-clippaz/assets/frame0071013.jpg",
-                "url": "../index_swingclippaz.html"
+                "url": "../swing-clippaz/index_swingclippaz.html"
             },
             {
                 "title": "SGTAC Jupiter Teaser",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/sgtac-jupiter-teaser/assets/frame0070586.jpg",
-                "url": "../index_jupiter.html"
+                "url": "../sgtac-jupiter-teaser/index_jupiter.html"
             },
             {
                 "title": "Skitch . Grip . Boodle",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/skitch-grip-boodle/assets/frame0070644.jpg",
-                "url": "../index_skitchgripboodle.html"
+                "url": "../skitch-grip-boodle/index_skitchgripboodle.html"
             },
             {
                 "title": "D PRAINE",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/d-praine/assets/frame0074332.jpg",
-                "url": "../index_dpraine.html"
+                "url": "../d-praine/index_dpraine.html"
             },
             {
                 "title": "BANANA WARS",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/banana-wars/assets/frame0070842.jpg",
-                "url": "../index_bananawars.html"
+                "url": "../banana-wars/index_bananawars.html"
             },
             {
                 "title": "YUME",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/yume/assets/frame0071423.jpg",
-                "url": "../index_yume.html"
+                "url": "../yume/index_yume.html"
             },
             {
                 "title": "PRIMAL",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/primal/assets/frame0072078.jpg",
-                "url": "../index_primal.html"
+                "url": "../primal/index_primal.html"
             },
             {
                 "title": "THE ROOM",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/the-room/assets/frame0072222.jpg",
-                "url": "../index_room.html"
+                "url": "../the-room/index_room.html"
             },
             {
                 "title": "STAR GIRLS",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/star-girls/assets/frame0072921.jpg",
-                "url": "../index_stargirls.html"
+                "url": "../star-girls/index_stargirls.html"
             },
             {
                 "title": "NELL",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/nell/assets/frame0073588.jpg",
-                "url": "../index_nell.html"
+                "url": "../nell/index_nell.html"
             },
             {
                 "title": "THERE WAS SOMEONE HERE",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/there-was-someone-here/assets/frame0074386.jpg",
-                "url": "../index_twsh.html"
+                "url": "../there-was-someone-here/index_twsh.html"
             },
             {
                 "title": "RED LATITUDE",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/red-latitude/assets/frame0074575.jpg",
-                "url": "../index_red_latitude.html"
+                "url": "../red-latitude/index_red_latitude.html"
             },
             {
                 "title": "YOU ALREADY ANSWERED THIS ONCE",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/you-already-answered-this-once/assets/frame0074861.png",
-                "url": "../index_yaato.html"
+                "url": "../you-already-answered-this-once/index_yaato.html"
             },
             {
                 "title": "FAME",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/fame/assets/frame0075469.png",
-                "url": "../index_fame.html"
+                "url": "../fame/index_fame.html"
             },
             {
                 "title": "TAEKOMI",
                 "cover": "https://raw.githubusercontent.com/sebastianpw/sg_showcase_01/main/cinemagic_hub/taekomi/assets/frame0082100.jpg",
-                "url": "../index_taekomi.html"
+                "url": "../taekomi/index_taekomi.html"
             },
             {
                 "title": "DP2 EP04",
-                "cover": "/frames_starlightguardians_nu/frame0086090.jpg",
-                "url": "../index_1235.html"
+                "cover": "../dp2-ep04/assets/frame0086090.jpg",
+                "url": "../dp2-ep04/index_1235.html"
             },
             {
                 "title": "AS1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0086103.jpg",
-                "url": "../index_1236.html"
+                "cover": "../as1-ep01/assets/frame0086103.jpg",
+                "url": "../as1-ep01/index_1236.html"
             },
             {
                 "title": "DD1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0086106.jpg",
-                "url": "../index_1237.html"
+                "cover": "../dd1-ep01/assets/frame0086106.jpg",
+                "url": "../dd1-ep01/index_1237.html"
             },
             {
                 "title": "NX1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0086107.jpg",
-                "url": "../index_1238.html"
+                "cover": "../nx1-ep01/assets/frame0086107.jpg",
+                "url": "../nx1-ep01/index_1238.html"
             },
             {
                 "title": "NW1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0086125.jpg",
-                "url": "../index_1239.html"
+                "cover": "../nw1-ep01/assets/frame0086125.jpg",
+                "url": "../nw1-ep01/index_1239.html"
             },
             {
                 "title": "VY1 EP01",
-                "cover": "/frames_starlightguardians_nu/frame0086169.jpg",
-                "url": "../index_1242.html"
+                "cover": "../vy1-ep01/assets/frame0086169.jpg",
+                "url": "../vy1-ep01/index_1242.html"
             }
         ]
     },

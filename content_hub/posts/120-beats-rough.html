@@ -1,3 +1,4 @@
+<!-- templates/post_detail_cinematic_story.html -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -217,7 +218,7 @@
                 <div class="header-meta-left">
                     <h1 class="seq-title" id="ui-seq-name">120 beats rough</h1>
                     <div class="header-actions">
-                        <a class="btn-back" href="../index.html">
+                        <a class="btn-back" href="../../index.html">
                             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
                             Gallery
                         </a>
@@ -337,52 +338,69 @@
             var newPlane = activePlane === 'img-a' ? elImgB : elImgA;
             activePlane  = newPlane.id;
 
-            newPlane.src        = frame.thumb;
-            newPlane.style.zIndex = 2;
-            oldPlane.style.zIndex = 1;
+            var imgPreload = new Image();
+            var startAnimation = function () {
+                newPlane.src        = frame.thumb;
+                newPlane.style.zIndex = 2;
+                oldPlane.style.zIndex = 1;
 
-            elTitle.innerHTML = splitText(frame.name || 'Untitled');
+                elTitle.innerHTML = splitText(frame.name || 'Untitled');
 
-            var descText = (frame.desc || '').trim();
-            var words    = descText.split(/\s+/);
-            if (words.length > 25) {
-                var visible = words.slice(0, 25).join(' ');
-                var hidden  = words.slice(25).join(' ');
-                elDesc.innerHTML =
-                    '<span class="desc-visible">' + visible + '</span>' +
-                    '<span class="desc-ellipsis">...</span>' +
-                    '<span class="desc-hidden" style="display:none;opacity:0;"> ' + hidden + '</span>' +
-                    '<span class="read-more-toggle" onclick="toggleDesc(event)">Read more</span>';
-            } else {
-                elDesc.innerHTML = descText;
-            }
+                var descText = (frame.desc || '').trim();
+                var words    = descText.split(/\s+/);
+                if (words.length > 25) {
+                    var visible = words.slice(0, 25).join(' ');
+                    var hidden  = words.slice(25).join(' ');
+                    elDesc.innerHTML =
+                        '<span class="desc-visible">' + visible + '</span>' +
+                        '<span class="desc-ellipsis">...</span>' +
+                        '<span class="desc-hidden" style="display:none;opacity:0;"> ' + hidden + '</span>' +
+                        '<span class="read-more-toggle" onclick="toggleDesc(event)">Read more</span>';
+                } else {
+                    elDesc.innerHTML = descText;
+                }
 
-            var hasCuration = frame.curation && Object.keys(frame.curation).length > 0;
-            if (hasCuration) {
-                btnAnalysis.style.display = 'flex';
-                updateAnalysisData(frame);
-            } else {
-                btnAnalysis.style.display = 'none';
-                if (isAnalysisOpen) toggleAnalysis();
-            }
+                var hasCuration = frame.curation && Object.keys(frame.curation).length > 0;
+                if (hasCuration) {
+                    btnAnalysis.style.display = 'flex';
+                    updateAnalysisData(frame);
+                } else {
+                    btnAnalysis.style.display = 'none';
+                    if (isAnalysisOpen) toggleAnalysis();
+                }
 
-            var tl = anime.timeline({ easing: 'easeOutExpo', complete: function () { isAnimating = false; } });
+                var tl = anime.timeline({ 
+                    easing: 'easeOutExpo', 
+                    complete: function () { 
+                        isAnimating = false; 
+                        var nextIndex = direction === 1 ? index + 1 : index - 1;
+                        if (nextIndex >= 0 && nextIndex < frames.length) {
+                            var nextPreload = new Image();
+                            nextPreload.src = frames[nextIndex].thumb;
+                        }
+                    } 
+                });
 
-            tl.add({ targets: newPlane, opacity: [0, 1], scale: [1.05, 1], duration: 1200 }, 0);
-            if (oldIndex !== -1) {
-                tl.add({ targets: oldPlane, opacity: [1, 0], scale: [1, 1.02], duration: 1200 }, 0);
-            }
-            anime({ targets: newPlane, scale: [1, 1.02], duration: 10000, easing: 'linear' });
+                tl.add({ targets: newPlane, opacity: [0, 1], scale: [1.05, 1], duration: 1200 }, 0);
+                if (oldIndex !== -1) {
+                    tl.add({ targets: oldPlane, opacity: [1, 0], scale: [1, 1.02], duration: 1200 }, 0);
+                }
+                anime({ targets: newPlane, scale: [1, 1.02], duration: 10000, easing: 'linear' });
 
-            tl.add({
-                targets: '#ui-title .letter', translateY: ['100%', '0%'], opacity: [0, 1],
-                duration: 800, easing: 'easeOutQuint', delay: anime.stagger(15)
-            }, 200);
-            tl.add({ targets: elDesc, translateY: [20, 0], opacity: [0, 1], duration: 800, easing: 'easeOutQuad' }, 400);
+                tl.add({
+                    targets: '#ui-title .letter', translateY: ['100%', '0%'], opacity: [0, 1],
+                    duration: 800, easing: 'easeOutQuint', delay: anime.stagger(15)
+                }, 200);
+                tl.add({ targets: elDesc, translateY: [20, 0], opacity: [0, 1], duration: 800, easing: 'easeOutQuad' }, 400);
 
-            if (isAnalysisOpen && hasCuration) {
-                anime({ targets: '.stat-group', opacity: [0, 1], translateY: [10, 0], duration: 400, delay: anime.stagger(100), easing: 'easeOutQuad' });
-            }
+                if (isAnalysisOpen && hasCuration) {
+                    anime({ targets: '.stat-group', opacity: [0, 1], translateY: [10, 0], duration: 400, delay: anime.stagger(100), easing: 'easeOutQuad' });
+                }
+            };
+
+            imgPreload.onload = startAnimation;
+            imgPreload.onerror = startAnimation;
+            imgPreload.src = frame.thumb;
         }
 
         window.toggleDesc = function (e) {
@@ -486,5 +504,14 @@
         document.addEventListener('DOMContentLoaded', init);
     })();
     </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBSTRVS0NR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SBSTRVS0NR');
+</script>
 </body>
 </html>
