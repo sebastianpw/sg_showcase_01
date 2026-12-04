@@ -1,0 +1,154 @@
+name: Remove obsolete media directories
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Remove selected directories remotely
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+
+          repo = os.environ["REPO"]
+          branch = os.environ["BRANCH"]
+          token = os.environ["GH_TOKEN"]
+
+          targets = [
+              "frames_starlightguardians_heroes",
+              "frames_starlightguardians_nu",
+              "frames_starlightguardians_nunu",
+              "frames_starlightguardians_peterseb",
+              "sg_locations",
+              "locepic",
+              "nuvideos",
+              "videos",
+              "animation"
+          ]
+
+          protected = ("cinemagic_hub/", "content_hub/")
+          api = "https://api.github.com"
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28"
+          }
+
+          def request(method, path, data=None):
+              body = None if data is None else json.dumps(data).encode()
+              req = urllib.request.Request(
+                  api + path,
+                  data=body,
+                  headers=headers,
+                  method=method
+              )
+              with urllib.request.urlopen(req) as response:
+                  return json.loads(response.read())
+
+          encoded_branch = urllib.parse.quote(branch, safe="")
+          ref = request(
+              "GET",
+              f"/repos/{repo}/git/ref/heads/{encoded_branch}"
+          )
+
+          parent_sha = ref["object"]["sha"]
+          commit = request(
+              "GET",
+              f"/repos/{repo}/git/commits/{parent_sha}"
+          )
+
+          base_tree = commit["tree"]["sha"]
+
+          tree = request(
+              "GET",
+              f"/repos/{repo}/git/trees/{base_tree}?recursive=1"
+          )
+
+          if tree.get("truncated"):
+              raise SystemExit(
+                  "Tree listing was truncated. Nothing changed."
+              )
+
+          deletions = []
+
+          for entry in tree["tree"]:
+              path = entry["path"]
+
+              if path.startswith(protected):
+                  continue
+
+              if entry["type"] not in ("blob", "commit"):
+                  continue
+
+              if any(
+                  path.startswith(target + "/")
+                  for target in targets
+              ):
+                  deletions.append({
+                      "path": path,
+                      "mode": entry["mode"],
+                      "type": entry["type"],
+                      "sha": None
+                  })
+
+          if not deletions:
+              raise SystemExit(
+                  "No matching files found. Nothing changed."
+              )
+
+          print("Directories selected:")
+          for target in targets:
+              count = sum(
+                  1 for item in deletions
+                  if item["path"].startswith(target + "/")
+              )
+              print(f"  {target}/ : {count} files")
+
+          print(f"\nTotal files to delete: {len(deletions)}")
+
+          new_tree = request(
+              "POST",
+              f"/repos/{repo}/git/trees",
+              {
+                  "base_tree": base_tree,
+                  "tree": deletions
+              }
+          )
+
+          new_commit = request(
+              "POST",
+              f"/repos/{repo}/git/commits",
+              {
+                  "message": "Remove obsolete media directories",
+                  "tree": new_tree["sha"],
+                  "parents": [parent_sha]
+              }
+          )
+
+          request(
+              "PATCH",
+              f"/repos/{repo}/git/refs/heads/{encoded_branch}",
+              {
+                  "sha": new_commit["sha"],
+                  "force": False
+              }
+          )
+
+          print("\nSUCCESS")
+          print("Remote deletion commit:", new_commit["sha"])
+          print("No media files were downloaded.")
+          PY
